@@ -1,56 +1,150 @@
-<nav class="bg-[#001E2B] sticky top-0 z-50 border-b border-[#1C2D38] px-6 py-4">
-  <div class="container mx-auto flex justify-between items-center">
-    <a href="/" class="flex items-center gap-3 group">
-      <div class="p-1.5 bg-[#00ED64] rounded-md rotate-3 group-hover:rotate-0 transition-transform">
-        <i data-lucide="gavel" class="text-[#001E2B]" width="20" height="20" stroke-width="3"></i>
-      </div>
-      <div class="flex flex-col leading-none">
-        <span class="text-xl font-extrabold text-white tracking-tight">
-          E-Court<span class="text-[#00ED64]">Tracer</span>
-        </span>
-        <span class="text-[10px] text-[#889397] font-bold uppercase tracking-[0.2em] mt-0.5">Legal Ecosystem</span>
-      </div>
-    </a>
+<nav class="bg-[#001E2B] sticky top-0 z-50 border-b border-[#1C2D38]">
+  <div class="container mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
 
-    <div class="flex items-center gap-8">
-      <div class="hidden md:flex items-center gap-6">
-        <a href="/" class="text-[#889397] hover:text-white transition-colors font-bold text-sm uppercase tracking-wider">Overview</a>
-        <a href="/search" class="flex items-center gap-2 text-[#889397] hover:text-white transition-colors font-bold text-sm uppercase tracking-wider group">
-          <i data-lucide="search" width="16" height="16" stroke-width="2.5"></i>
-          <span>Check Status</span>
-        </a>
-      </div>
-
-      <!-- Authenticated Links -->
-      <div id="auth-links" class="hidden flex items-center gap-6 pl-6 border-l border-[#1C2D38]">
-        <a href="/dashboard" id="nav-dashboard" class="hidden flex items-center gap-2 text-white bg-[#023448] border border-[#1C2D38] px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-[#00684A] transition-colors">
-          <i data-lucide="layout-dashboard" width="14" height="14"></i> Dashboard
-        </a>
-        <a href="/admin" id="nav-admin" class="hidden flex items-center gap-2 text-white bg-[#023448] border border-[#1C2D38] px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-[#00684A] transition-colors">
-          <i data-lucide="shield-check" width="14" height="14"></i> Admin
-        </a>
-        
-        <div class="flex items-center gap-4">
-          <div class="flex flex-col items-end">
-            <span id="nav-username" class="text-sm font-bold text-white leading-tight">Name</span>
-            <span id="nav-userrole" class="text-[10px] font-black text-[#00ED64] uppercase tracking-widest">Role</span>
-          </div>
-          <button 
-            id="nav-logout"
-            class="p-2.5 text-[#889397] hover:text-white hover:bg-[#1C2D38] rounded-lg transition-all"
-            title="Logout"
-          >
-            <i data-lucide="log-out" width="18" height="18"></i>
-          </button>
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group flex-shrink-0">
+        <div class="p-1.5 bg-[#00ED64] rounded-md rotate-3 group-hover:rotate-0 transition-transform duration-200">
+          <i data-lucide="gavel" class="text-[#001E2B]" width="18" height="18" stroke-width="3"></i>
         </div>
+        <div class="flex flex-col leading-none">
+          <span class="text-lg font-extrabold text-white tracking-tight">
+            E-Court<span class="text-[#00ED64]">Tracer</span>
+          </span>
+          <span class="text-[9px] text-[#889397] font-bold uppercase tracking-[0.2em] hidden sm:block">Legal Ecosystem</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-1">
+        <a href="/" class="nav-link px-3 py-2 text-[#889397] hover:text-white hover:bg-[#1C2D38] rounded-lg transition-all font-bold text-xs uppercase tracking-wider">
+          Home
+        </a>
+        <a href="/search" class="nav-link px-3 py-2 flex items-center gap-1.5 text-[#889397] hover:text-white hover:bg-[#1C2D38] rounded-lg transition-all font-bold text-xs uppercase tracking-wider">
+          <i data-lucide="search" width="14" height="14" stroke-width="2.5"></i>
+          Check Status
+        </a>
       </div>
 
-      <!-- Guest Links -->
-      <div id="guest-links" class="flex items-center gap-4 hidden">
-        <a href="/login" class="text-white hover:text-[#00ED64] font-bold text-sm uppercase tracking-wider transition-colors">Login</a>
-        <a href="/register" class="bg-[#00ED64] text-[#001E2B] px-6 py-2 rounded-lg font-black text-sm uppercase tracking-wider hover:bg-[#00D158] transition-all shadow-lg shadow-[#00ED64]/10">Join Now</a>
+      <!-- Right side controls -->
+      <div class="flex items-center gap-2">
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+          <i data-lucide="sun" id="icon-sun" width="16" height="16" class="hidden"></i>
+          <i data-lucide="moon" id="icon-moon" width="16" height="16"></i>
+        </button>
+
+        <!-- Authenticated Links (desktop) -->
+        <div id="auth-links" class="flex items-center gap-2 pl-3 border-l border-[#1C2D38]" style="display:none">
+          <a href="/dashboard" id="nav-dashboard" class="hidden items-center gap-1.5 text-white bg-[#023448] border border-[#1C2D38] px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-[#00684A] hover:border-[#00ED64] transition-all">
+            <i data-lucide="layout-dashboard" width="13" height="13"></i> Dashboard
+          </a>
+          <a href="/admin" id="nav-admin" class="hidden items-center gap-1.5 text-white bg-[#023448] border border-[#1C2D38] px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-[#00684A] hover:border-[#00ED64] transition-all">
+            <i data-lucide="shield-check" width="13" height="13"></i> Admin
+          </a>
+
+          <!-- User Info -->
+          <div class="flex items-center gap-2 pl-2 border-l border-[#1C2D38]">
+            <div class="w-8 h-8 rounded-full bg-[#00ED64]/20 border border-[#00ED64]/30 flex items-center justify-center">
+              <span id="nav-avatar" class="text-[#00ED64] font-black text-xs">?</span>
+            </div>
+            <div class="hidden lg:flex flex-col items-start leading-tight">
+              <span id="nav-username" class="text-xs font-bold text-white">Name</span>
+              <span id="nav-userrole" class="text-[9px] font-black text-[#00ED64] uppercase tracking-widest">Role</span>
+            </div>
+            <button
+              id="nav-logout"
+              class="p-2 text-[#889397] hover:text-red-400 hover:bg-red-900/20 rounded-lg transition-all"
+              title="Sign out"
+              aria-label="Sign out"
+            >
+              <i data-lucide="log-out" width="16" height="16"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Guest Links (desktop) -->
+        <div id="guest-links" class="flex items-center gap-2" style="display:none">
+          <a href="/login" class="text-[#889397] hover:text-white font-bold text-xs uppercase tracking-wider transition-colors px-2 py-1.5">Login</a>
+          <a href="/register" class="bg-[#00ED64] text-[#001E2B] px-4 py-2 rounded-lg font-black text-xs uppercase tracking-wider hover:bg-[#00D158] transition-all shadow-lg shadow-[#00ED64]/20">
+            Register
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-[#889397] hover:text-white hover:bg-[#1C2D38] rounded-lg transition-all" aria-label="Open menu">
+          <i data-lucide="menu" id="hamburger-icon" width="20" height="20"></i>
+          <i data-lucide="x" id="close-icon" width="20" height="20" class="hidden"></i>
+        </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" aria-expanded="false">
+    <a href="/" class="flex items-center gap-2 px-3 py-3 text-[#889397] hover:text-white hover:bg-[#1C2D38] rounded-lg transition-all font-bold text-sm">
+      <i data-lucide="home" width="16" height="16"></i> Home
+    </a>
+    <a href="/search" class="flex items-center gap-2 px-3 py-3 text-[#889397] hover:text-white hover:bg-[#1C2D38] rounded-lg transition-all font-bold text-sm">
+      <i data-lucide="search" width="16" height="16"></i> Check Case Status
+    </a>
+    <div id="mobile-auth-links" class="flex flex-col gap-1 border-t border-[#1C2D38] pt-3 mt-1" style="display:none">
+      <a href="/dashboard" id="mobile-nav-dashboard" class="hidden items-center gap-2 px-3 py-3 text-white hover:bg-[#1C2D38] rounded-lg transition-all font-bold text-sm">
+        <i data-lucide="layout-dashboard" width="16" height="16"></i> Dashboard
+      </a>
+      <a href="/admin" id="mobile-nav-admin" class="hidden items-center gap-2 px-3 py-3 text-white hover:bg-[#1C2D38] rounded-lg transition-all font-bold text-sm">
+        <i data-lucide="shield-check" width="16" height="16"></i> Admin Panel
+      </a>
+      <button id="mobile-nav-logout" class="flex items-center gap-2 px-3 py-3 text-red-400 hover:bg-red-900/20 rounded-lg transition-all font-bold text-sm">
+        <i data-lucide="log-out" width="16" height="16"></i> Sign Out
+      </button>
+    </div>
+    <div id="mobile-guest-links" class="flex flex-col gap-1 border-t border-[#1C2D38] pt-3 mt-1" style="display:none">
+      <a href="/login" class="flex items-center gap-2 px-3 py-3 text-[#889397] hover:text-white hover:bg-[#1C2D38] rounded-lg transition-all font-bold text-sm">
+        <i data-lucide="log-in" width="16" height="16"></i> Login
+      </a>
+      <a href="/register" class="flex items-center gap-2 px-3 py-3 bg-[#00ED64] text-[#001E2B] rounded-lg font-black text-sm hover:bg-[#00D158] transition-all">
+        <i data-lucide="user-plus" width="16" height="16"></i> Create Account
+      </a>
     </div>
   </div>
 </nav>
 
+<script>
+  // Mobile menu toggle
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hamburgerIcon = document.getElementById('hamburger-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  mobileBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.contains('open');
+    mobileMenu.classList.toggle('open', !isOpen);
+    mobileMenu.setAttribute('aria-expanded', !isOpen);
+    hamburgerIcon.classList.toggle('hidden', !isOpen);
+    closeIcon.classList.toggle('hidden', isOpen);
+  });
+
+  // Dark mode toggle
+  const themeBtn = document.getElementById('theme-toggle');
+  const iconSun  = document.getElementById('icon-sun');
+  const iconMoon = document.getElementById('icon-moon');
+
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    iconSun.classList.toggle('hidden', !dark);
+    iconMoon.classList.toggle('hidden', dark);
+  }
+
+  // Init theme icons on load
+  const isDark = document.documentElement.classList.contains('dark');
+  applyTheme(isDark);
+
+  themeBtn.addEventListener('click', () => {
+    const nowDark = document.documentElement.classList.contains('dark');
+    const nextDark = !nowDark;
+    localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+    applyTheme(nextDark);
+  });
+</script>

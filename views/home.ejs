@@ -1,135 +1,203 @@
-<div class="space-y-32 pb-24">
+<div class="space-y-24 pb-24">
+
     <!-- Hero Section -->
-    <section class="relative pt-24 pb-12 overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4 relative z-10">
+    <section class="relative pt-16 pb-8 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 relative z-10">
             <div class="flex flex-col items-center text-center space-y-8 animate-fade-in">
-                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#00ED64]/10 border border-[#00ED64]/20 text-[#00ED64] font-black text-[10px] uppercase tracking-[0.2em]">
-                    <span class="w-1.5 h-1.5 bg-[#00ED64] rounded-full"></span>
-                    Now Scaling Legal Infrastructure
+
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#00ED64]/10 border border-[#00ED64]/20 text-[#00ED64] font-black text-[10px] uppercase tracking-[0.2em]">
+                    <span class="w-1.5 h-1.5 bg-[#00ED64] rounded-full animate-pulse"></span>
+                    System Active · Real-time Updates
                 </div>
-                
-                <h1 class="text-6xl md:text-8xl font-black tracking-tight text-[#001E2B] dark:text-white leading-[0.95]">
-                    The Legal <br />
-                    <span class="text-[#00ED64]">Data Platform.</span>
+
+                <h1 class="text-5xl md:text-7xl font-black tracking-tight text-[#001E2B] dark:text-white leading-[0.95]">
+                    Your Legal Cases,<br/>
+                    <span class="text-[#00ED64]">Always In Reach.</span>
                 </h1>
-                
-                <p class="text-xl md:text-2xl text-slate-500 dark:text-[#889397] max-w-3xl mx-auto leading-relaxed font-medium">
-                    Search, track, and manage judicial proceedings with the speed and reliability of a modern database ecosystem.
+
+                <p class="text-lg md:text-xl text-slate-500 dark:text-[#889397] max-w-2xl mx-auto leading-relaxed font-medium">
+                    Instantly look up court cases, track hearing dates, and stay informed — all in one place. No more running between offices.
                 </p>
 
-                <div class="w-full max-w-3xl mt-12">
+                <!-- Search Bar -->
+                <div class="w-full max-w-2xl mt-8">
                     <form onsubmit="handleSearch(event)" class="relative group">
-                        <div class="absolute inset-y-0 left-6 flex items-center text-slate-400">
-                            <i data-lucide="search" width="24" height="24"></i>
+                        <div class="absolute inset-y-0 left-5 flex items-center text-slate-400 pointer-events-none">
+                            <i data-lucide="search" width="22" height="22"></i>
                         </div>
                         <input
                             type="text"
                             id="searchInput"
-                            placeholder="Enter Case ID (e.g. CASE-2024-001)"
-                            class="w-full pl-16 pr-44 py-6 rounded-xl bg-white dark:bg-[#001E2B] border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none shadow-2xl shadow-[#00ED64]/5 transition-all text-lg font-bold dark:text-white placeholder-slate-400"
+                            placeholder="Enter case number or petitioner name…"
+                            class="w-full pl-14 pr-40 py-5 rounded-xl bg-white dark:bg-[#001E2B] border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none shadow-xl shadow-black/5 transition-all text-base font-semibold dark:text-white placeholder-slate-400"
+                            autocomplete="off"
                         />
-                        <button 
+                        <button
                             type="submit"
-                            class="absolute right-3 top-3 bottom-3 px-8 bg-[#00ED64] text-[#001E2B] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#00D158] transition-all flex items-center gap-2"
+                            class="absolute right-2 top-2 bottom-2 px-7 bg-[#00ED64] text-[#001E2B] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#00D158] transition-all flex items-center gap-2 shadow-lg shadow-[#00ED64]/30"
                         >
-                            Execute Search
+                            <i data-lucide="search" width="14" height="14"></i>
+                            Search
                         </button>
                     </form>
-                    <div class="flex items-center justify-center gap-6 mt-6">
-                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Global Clusters:</span>
-                        <div class="flex items-center gap-2">
-                            <div class="w-2 h-2 rounded-full bg-[#00ED64]"></div>
-                            <span class="text-xs font-bold dark:text-white">Supreme Court</span>
+
+                    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-5">
+                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Search across:</span>
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#00ED64]"></div>
+                            <span class="text-xs font-bold dark:text-white text-slate-600">Supreme Court</span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <div class="w-2 h-2 rounded-full bg-[#00ED64]"></div>
-                            <span class="text-xs font-bold dark:text-white">High Court</span>
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-1.5 h-1.5 rounded-full bg-[#00ED64]"></div>
+                            <span class="text-xs font-bold dark:text-white text-slate-600">High Court</span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <div class="w-2 h-2 rounded-full bg-amber-400"></div>
-                            <span class="text-xs font-bold dark:text-white">District Court</span>
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-1.5 h-1.5 rounded-full bg-amber-400"></div>
+                            <span class="text-xs font-bold dark:text-white text-slate-600">District Court</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-1.5 h-1.5 rounded-full bg-blue-400"></div>
+                            <span class="text-xs font-bold dark:text-white text-slate-600">Sessions Court</span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <!-- Decorative Background Element -->
-        <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[800px] h-[800px] bg-[#00ED64]/5 rounded-full blur-[120px] -z-0"></div>
+        <!-- Background glow -->
+        <div class="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[700px] h-[700px] bg-[#00ED64]/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+    </section>
+
+    <!-- Live Stats -->
+    <section class="max-w-5xl mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-[#001E2B] p-6 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] text-center hover:border-[#00ED64] transition-colors group">
+                <div class="text-3xl md:text-4xl font-black text-[#001E2B] dark:text-white mb-1" id="home-stat-total">—</div>
+                <div class="text-[10px] font-black text-slate-400 dark:text-[#889397] uppercase tracking-widest">Total Cases</div>
+            </div>
+            <div class="bg-white dark:bg-[#001E2B] p-6 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] text-center hover:border-amber-400 transition-colors group">
+                <div class="text-3xl md:text-4xl font-black text-amber-500 mb-1" id="home-stat-pending">—</div>
+                <div class="text-[10px] font-black text-slate-400 dark:text-[#889397] uppercase tracking-widest">Pending</div>
+            </div>
+            <div class="bg-white dark:bg-[#001E2B] p-6 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] text-center hover:border-blue-400 transition-colors group">
+                <div class="text-3xl md:text-4xl font-black text-blue-500 mb-1" id="home-stat-active">—</div>
+                <div class="text-[10px] font-black text-slate-400 dark:text-[#889397] uppercase tracking-widest">In Progress</div>
+            </div>
+            <div class="bg-white dark:bg-[#001E2B] p-6 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] text-center hover:border-[#00ED64] transition-colors group">
+                <div class="text-3xl md:text-4xl font-black text-[#00ED64] mb-1" id="home-stat-closed">—</div>
+                <div class="text-[10px] font-black text-slate-400 dark:text-[#889397] uppercase tracking-widest">Resolved</div>
+            </div>
+        </div>
     </section>
 
     <!-- Features Section -->
-    <section class="max-w-7xl mx-auto px-4">
+    <section class="max-w-5xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <span class="text-[10px] font-black text-[#00ED64] uppercase tracking-[0.25em]">Why Use E-Court Tracer</span>
+            <h2 class="text-3xl md:text-4xl font-black dark:text-white mt-3 tracking-tight">Everything you need, simplified</h2>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="p-10 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] bg-white dark:bg-[#001E2B] hover:border-[#00ED64] transition-all group">
-                <div class="w-12 h-12 rounded-lg bg-slate-50 dark:bg-[#023448] flex items-center justify-center mb-6 group-hover:bg-[#00ED64]/10 transition-colors">
-                    <i data-lucide="zap" class="text-slate-400 group-hover:text-[#00ED64]" width="24" height="24"></i>
+            <div class="p-8 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] bg-white dark:bg-[#001E2B] hover:border-[#00ED64] hover:shadow-lg hover:shadow-[#00ED64]/5 transition-all group">
+                <div class="w-11 h-11 rounded-xl bg-slate-50 dark:bg-[#023448] flex items-center justify-center mb-5 group-hover:bg-[#00ED64]/10 transition-colors">
+                    <i data-lucide="zap" class="text-slate-400 group-hover:text-[#00ED64] transition-colors" width="22" height="22"></i>
                 </div>
-                <h3 class="text-lg font-black mb-3 text-[#001E2B] dark:text-white uppercase tracking-wider">Real-time Streams</h3>
-                <p class="text-slate-500 dark:text-[#889397] text-sm leading-relaxed font-medium">
-                    Built-in change streams notify you instantly of hearing updates, order uploads, and status shifts.
+                <h3 class="text-base font-black mb-2 text-[#001E2B] dark:text-white">Real-time Updates</h3>
+                <p class="text-slate-500 dark:text-[#889397] text-sm leading-relaxed">
+                    Get instant notifications when your case status changes, orders are uploaded, or new hearing dates are set.
                 </p>
             </div>
 
-            <div class="p-10 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] bg-white dark:bg-[#001E2B] hover:border-[#00ED64] transition-all group">
-                <div class="w-12 h-12 rounded-lg bg-slate-50 dark:bg-[#023448] flex items-center justify-center mb-6 group-hover:bg-[#00ED64]/10 transition-colors">
-                    <i data-lucide="shield-check" class="text-slate-400 group-hover:text-[#00ED64]" width="24" height="24"></i>
+            <div class="p-8 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] bg-white dark:bg-[#001E2B] hover:border-[#00ED64] hover:shadow-lg hover:shadow-[#00ED64]/5 transition-all group">
+                <div class="w-11 h-11 rounded-xl bg-slate-50 dark:bg-[#023448] flex items-center justify-center mb-5 group-hover:bg-[#00ED64]/10 transition-colors">
+                    <i data-lucide="shield-check" class="text-slate-400 group-hover:text-[#00ED64] transition-colors" width="22" height="22"></i>
                 </div>
-                <h3 class="text-lg font-black mb-3 text-[#001E2B] dark:text-white uppercase tracking-wider">Document Security</h3>
-                <p class="text-slate-500 dark:text-[#889397] text-sm leading-relaxed font-medium">
-                    Field-level encryption ensures that sensitive petitioner and respondent data remains confidential.
+                <h3 class="text-base font-black mb-2 text-[#001E2B] dark:text-white">Secure & Private</h3>
+                <p class="text-slate-500 dark:text-[#889397] text-sm leading-relaxed">
+                    Role-based access ensures sensitive case data is only seen by authorized personnel, lawyers, and relevant parties.
                 </p>
             </div>
 
-            <div class="p-10 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] bg-white dark:bg-[#001E2B] hover:border-[#00ED64] transition-all group">
-                <div class="w-12 h-12 rounded-lg bg-slate-50 dark:bg-[#023448] flex items-center justify-center mb-6 group-hover:bg-[#00ED64]/10 transition-colors">
-                    <i data-lucide="users" class="text-slate-400 group-hover:text-[#00ED64]" width="24" height="24"></i>
+            <div class="p-8 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] bg-white dark:bg-[#001E2B] hover:border-[#00ED64] hover:shadow-lg hover:shadow-[#00ED64]/5 transition-all group">
+                <div class="w-11 h-11 rounded-xl bg-slate-50 dark:bg-[#023448] flex items-center justify-center mb-5 group-hover:bg-[#00ED64]/10 transition-colors">
+                    <i data-lucide="message-square" class="text-slate-400 group-hover:text-[#00ED64] transition-colors" width="22" height="22"></i>
                 </div>
-                <h3 class="text-lg font-black mb-3 text-[#001E2B] dark:text-white uppercase tracking-wider">Multi-region Sync</h3>
-                <p class="text-slate-500 dark:text-[#889397] text-sm leading-relaxed font-medium">
-                    Access court records across multiple regions with global consistency and low-latency availability.
+                <h3 class="text-base font-black mb-2 text-[#001E2B] dark:text-white">In-case Chat</h3>
+                <p class="text-slate-500 dark:text-[#889397] text-sm leading-relaxed">
+                    Communicate with lawyers and court staff directly within a case thread — no back-and-forth emails needed.
                 </p>
             </div>
         </div>
     </section>
+
+    <!-- CTA Section -->
+    <section class="max-w-4xl mx-auto px-4">
+        <div class="bg-[#001E2B] dark:bg-[#023448] border border-[#1C2D38] rounded-3xl p-12 text-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#00ED64]/5 to-transparent pointer-events-none"></div>
+            <div class="relative z-10">
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Don't know your Case ID?</h2>
+                <p class="text-[#889397] text-base mb-8 max-w-md mx-auto">Search by petitioner name, respondent name, or advocate to find the relevant case.</p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="/search" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#00ED64] text-[#001E2B] rounded-xl font-black text-xs uppercase tracking-widest hover:bg-[#00D158] transition-all shadow-lg shadow-[#00ED64]/30">
+                        <i data-lucide="search" width="16" height="16"></i>
+                        Search Cases
+                    </a>
+                    <a href="/register" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-transparent text-white border border-[#1C2D38] hover:border-[#00ED64] rounded-xl font-black text-xs uppercase tracking-widest transition-all">
+                        <i data-lucide="user-plus" width="16" height="16"></i>
+                        Create Account
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
 </div>
 
-<style>
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
-}
-</style>
-
 <script>
 function handleSearch(e) {
     e.preventDefault();
     const q = document.getElementById('searchInput').value.trim();
-    if(q) {
+    if (q) {
         window.location.href = `/search?q=${encodeURIComponent(q)}`;
+    } else {
+        if (typeof showToast === 'function') {
+            showToast('warning', 'Empty Search', 'Please enter a case number or name to search.', 3000);
+        }
     }
 }
-</script>
 
-
-<style>
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-.animate-fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
-}
-</style>
-
-<script>
-function handleSearch(e) {
-    e.preventDefault();
-    const q = document.getElementById('searchInput').value.trim();
-    if(q) {
-        window.location.href = `/search?q=${encodeURIComponent(q)}`;
+// Fetch live stats for the home page
+async function loadHomeStats() {
+    try {
+        const token = localStorage.getItem('token');
+        const headers = {};
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch('/api/dashboard', { headers });
+        if (!res.ok) return;
+        const s = await res.json();
+        animateCount('home-stat-total',  s.totalCases  || 0);
+        animateCount('home-stat-pending', s.pendingCases || 0);
+        animateCount('home-stat-active',  s.inProgressCases || 0);
+        animateCount('home-stat-closed',  s.closedCases || 0);
+    } catch {
+        ['home-stat-total','home-stat-pending','home-stat-active','home-stat-closed'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '—';
+        });
     }
 }
+
+function animateCount(id, target) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const duration = 800;
+    const start = performance.now();
+    function step(now) {
+        const t = Math.min((now - start) / duration, 1);
+        el.textContent = Math.round(t * target);
+        if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+
+document.addEventListener('DOMContentLoaded', loadHomeStats);
 </script>

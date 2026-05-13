@@ -73,7 +73,7 @@ io.on("connection", (socket) => {
             });
             await newMessage.save();
             const populated = await Message.findById(newMessage._id).populate("sender", "name role");
-            
+
             // Broadcast to the specifically joined case room
             io.to(caseId).emit("new_message", populated);
         } catch (err) {

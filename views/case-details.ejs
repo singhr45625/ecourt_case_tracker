@@ -1,253 +1,359 @@
-<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <!-- Left Column - Core Info -->
-    <div class="lg:col-span-2 space-y-6">
-        <div id="loadingIndicator" class="flex justify-center items-center h-[60vh]">
-            <div class="w-10 h-10 border-4 border-[#00ED64] border-t-transparent rounded-full animate-spin"></div>
-        </div>
+<div class="max-w-7xl mx-auto">
 
-        <div id="notFoundMsg" class="hidden text-center py-20 bg-white dark:bg-[#001E2B] rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38]">
-            <i data-lucide="database-zap" class="mx-auto text-slate-300 mb-4" width="48" height="48"></i>
-            <p class="text-slate-500 font-bold uppercase tracking-widest text-xs">Document Not Found</p>
-        </div>
+    <!-- Back button -->
+    <a href="/dashboard" class="inline-flex items-center gap-2 text-[#889397] hover:text-white mb-6 text-xs font-bold uppercase tracking-widest transition-colors group">
+        <i data-lucide="arrow-left" width="14" height="14" class="group-hover:-translate-x-1 transition-transform"></i>
+        Back to Dashboard
+    </a>
 
-        <div id="mainContent" class="hidden space-y-6">
-            <div class="bg-white dark:bg-[#001E2B] p-10 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-sm animate-fade-in">
-                <div class="flex flex-wrap items-center justify-between gap-6 mb-10 border-b border-[#E8EDEB] dark:border-[#1C2D38] pb-10">
-                    <div>
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="p-1 bg-[#00ED64]/10 rounded">
-                                <i data-lucide="hash" class="text-[#00ED64]" width="12" height="12"></i>
-                            </span>
-                            <span id="caseNumber" class="text-[10px] font-black text-[#889397] uppercase tracking-[0.2em]"></span>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left Column -->
+        <div class="lg:col-span-2 space-y-6">
+
+            <!-- Loading -->
+            <div id="loadingIndicator" class="bg-white dark:bg-[#001E2B] rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] p-20 flex flex-col items-center gap-4">
+                <div class="w-10 h-10 border-4 border-[#00ED64] border-t-transparent rounded-full animate-spin"></div>
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Loading case details…</p>
+            </div>
+
+            <!-- Not Found -->
+            <div id="notFoundMsg" class="hidden text-center py-20 bg-white dark:bg-[#001E2B] rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38]">
+                <i data-lucide="search-x" class="mx-auto text-slate-300 mb-4" width="48" height="48"></i>
+                <p class="text-slate-500 font-bold text-sm">Case not found</p>
+                <a href="/search" class="inline-block mt-4 text-[#00ED64] text-xs font-black uppercase tracking-widest hover:underline">Search again</a>
+            </div>
+
+            <!-- Main Content -->
+            <div id="mainContent" class="hidden space-y-6">
+
+                <!-- Case Header Card -->
+                <div class="bg-white dark:bg-[#001E2B] p-8 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-sm animate-fade-in">
+                    <div class="flex flex-wrap items-start justify-between gap-4 mb-8 border-b border-[#E8EDEB] dark:border-[#1C2D38] pb-8">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-2 flex-wrap">
+                                <span class="inline-flex items-center gap-1 text-[9px] font-black text-[#889397] uppercase tracking-[0.2em] bg-[#023448]/30 px-2 py-1 rounded">
+                                    <i data-lucide="hash" class="text-[#00ED64]" width="10" height="10"></i>
+                                    <span id="caseNumber"></span>
+                                </span>
+                                <div id="statusBadgeContainer"></div>
+                            </div>
+                            <h1 id="caseTitle" class="text-2xl md:text-3xl font-black dark:text-white tracking-tight break-words"></h1>
                         </div>
-                        <h1 id="caseTitle" class="text-4xl font-black dark:text-white tracking-tight"></h1>
+
+                        <!-- Copy Link Button -->
+                        <button id="copyLinkBtn" onclick="copyPageLink()"
+                            class="flex-shrink-0 flex items-center gap-2 px-4 py-2 bg-slate-50 dark:bg-[#023448] border border-[#E8EDEB] dark:border-[#1C2D38] text-slate-500 dark:text-[#889397] rounded-lg text-[10px] font-black uppercase tracking-widest hover:border-[#00ED64] hover:text-[#00ED64] transition-all">
+                            <i data-lucide="copy" width="13" height="13"></i>
+                            Share
+                        </button>
                     </div>
-                    <div id="statusBadgeContainer"></div>
-                </div>
 
-                <div class="mb-10">
-                    <span class="text-[10px] font-black text-slate-400 dark:text-[#889397] uppercase tracking-widest block mb-4">Description Object</span>
-                    <p id="caseDescription" class="text-slate-600 dark:text-[#889397] leading-relaxed text-lg font-medium"></p>
-                </div>
+                    <!-- Hearing Countdown Banner -->
+                    <div id="hearingCountdown" class="hidden mb-6 p-4 rounded-xl border flex items-center gap-3">
+                        <i data-lucide="calendar-clock" width="20" height="20" class="flex-shrink-0"></i>
+                        <div>
+                            <p class="text-xs font-black uppercase tracking-wider" id="hearingCountdownTitle"></p>
+                            <p class="text-sm font-medium mt-0.5" id="hearingCountdownDetail"></p>
+                        </div>
+                    </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-10 border-t border-[#E8EDEB] dark:border-[#1C2D38]">
-                    <div class="space-y-6">
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38]">
-                            <div class="p-2.5 bg-white dark:bg-[#001E2B] text-slate-400 rounded-lg border border-[#E8EDEB] dark:border-[#1C2D38]"><i data-lucide="user" width="18" height="18"></i></div>
+                    <!-- Description -->
+                    <div class="mb-8">
+                        <span class="text-[10px] font-black text-slate-400 dark:text-[#889397] uppercase tracking-widest block mb-3">Case Description</span>
+                        <p id="caseDescription" class="text-slate-600 dark:text-[#889397] leading-relaxed text-base"></p>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mb-8 p-5 bg-slate-50 dark:bg-[#023448]/30 rounded-xl border border-[#E8EDEB] dark:border-[#1C2D38]">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[10px] font-black text-slate-400 dark:text-[#889397] uppercase tracking-widest block">Case Progress</span>
+                            <span id="progressText" class="text-xs font-bold text-[#00ED64]"></span>
+                        </div>
+                        <div class="relative w-full h-2 bg-[#E8EDEB] dark:bg-[#1C2D38] rounded-full overflow-hidden">
+                            <div id="progressBar" class="absolute top-0 left-0 h-full bg-[#00ED64] transition-all duration-1000 ease-out w-0 rounded-full"></div>
+                        </div>
+                        <div class="flex justify-between mt-3 text-[9px] font-bold text-slate-400 dark:text-[#889397] uppercase tracking-widest">
+                            <span>Pending</span>
+                            <span>In Progress</span>
+                            <span>Hearing</span>
+                            <span>Closed</span>
+                        </div>
+                    </div>
+
+                    <!-- Key Stats Row -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] text-center">
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Case Age</p>
+                            <p id="statAge" class="text-xl font-black dark:text-white">-</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] text-center">
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Hearings</p>
+                            <p id="statHearings" class="text-xl font-black dark:text-white">-</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] text-center">
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Documents</p>
+                            <p id="statDocs" class="text-xl font-black dark:text-white">-</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] text-center">
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Next Date</p>
+                            <p id="statNext" class="text-xl font-black dark:text-white">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Parties & Info Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 border-t border-[#E8EDEB] dark:border-[#1C2D38]">
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38]">
+                            <div class="p-2 bg-white dark:bg-[#001E2B] text-slate-400 rounded-lg border border-[#E8EDEB] dark:border-[#1C2D38] flex-shrink-0">
+                                <i data-lucide="user" width="16" height="16"></i>
+                            </div>
                             <div>
                                 <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1">Petitioner</p>
-                                <p id="casePetitioner" class="font-bold dark:text-white text-base"></p>
+                                <p id="casePetitioner" class="font-bold dark:text-white"></p>
                             </div>
                         </div>
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38]">
-                            <div class="p-2.5 bg-white dark:bg-[#001E2B] text-slate-400 rounded-lg border border-[#E8EDEB] dark:border-[#1C2D38]"><i data-lucide="user" width="18" height="18"></i></div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38]">
+                            <div class="p-2 bg-white dark:bg-[#001E2B] text-slate-400 rounded-lg border border-[#E8EDEB] dark:border-[#1C2D38] flex-shrink-0">
+                                <i data-lucide="user" width="16" height="16"></i>
+                            </div>
                             <div>
                                 <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1">Respondent</p>
-                                <p id="caseRespondent" class="font-bold dark:text-white text-base"></p>
+                                <p id="caseRespondent" class="font-bold dark:text-white"></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38]">
+                            <div class="p-2 bg-white dark:bg-[#001E2B] text-slate-400 rounded-lg border border-[#E8EDEB] dark:border-[#1C2D38] flex-shrink-0">
+                                <i data-lucide="map-pin" width="16" height="16"></i>
+                            </div>
+                            <div>
+                                <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1">Court</p>
+                                <p id="caseCourtName" class="font-bold dark:text-white"></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38]">
+                            <div class="p-2 bg-white dark:bg-[#001E2B] text-[#00ED64] rounded-lg border border-[#E8EDEB] dark:border-[#1C2D38] flex-shrink-0">
+                                <i data-lucide="calendar" width="16" height="16"></i>
+                            </div>
+                            <div>
+                                <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1">Next Hearing</p>
+                                <p id="caseHearingDate" class="font-bold dark:text-white"></p>
+                            </div>
+                        </div>
+                        <div class="md:col-span-2 flex flex-col sm:flex-row items-start sm:items-center gap-3 p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38]">
+                            <div class="p-2 bg-white dark:bg-[#001E2B] text-slate-400 rounded-lg border border-[#E8EDEB] dark:border-[#1C2D38] flex-shrink-0">
+                                <i data-lucide="briefcase" width="16" height="16"></i>
+                            </div>
+                            <div class="flex-1 flex flex-col sm:flex-row gap-4 sm:gap-8 w-full">
+                                <div>
+                                    <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1">Lead Advocate</p>
+                                    <p id="caseAdvocate" class="font-bold dark:text-white">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1">System Lawyer</p>
+                                    <p id="caseLawyer" class="font-bold dark:text-white">-</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1">Client User</p>
+                                    <p id="caseClient" class="font-bold dark:text-white">-</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="space-y-6">
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38]">
-                            <div class="p-2.5 bg-white dark:bg-[#001E2B] text-slate-400 rounded-lg border border-[#E8EDEB] dark:border-[#1C2D38]"><i data-lucide="map-pin" width="18" height="18"></i></div>
-                            <div>
-                                <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1">Court Jurisdiction</p>
-                                <p id="caseCourtName" class="font-bold dark:text-white text-base"></p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38]">
-                            <div class="p-2.5 bg-white dark:bg-[#001E2B] text-[#00ED64] rounded-lg border border-[#E8EDEB] dark:border-[#1C2D38]"><i data-lucide="calendar" width="18" height="18"></i></div>
-                            <div>
-                                <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest mb-1">Sync Date / Hearing</p>
-                                <p id="caseHearingDate" class="font-bold dark:text-white text-base"></p>
-                            </div>
-                        </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="bg-white dark:bg-[#001E2B] p-8 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-8">
+                        <i data-lucide="git-branch" class="text-[#00ED64]" width="18" height="18"></i>
+                        <h2 class="text-sm font-black dark:text-white uppercase tracking-widest">Case Timeline</h2>
+                        <span id="historyCount" class="text-[10px] font-black text-[#889397] bg-[#023448]/30 px-2 py-0.5 rounded-full">0 updates</span>
+                    </div>
+                    <div id="historyTimeline" class="space-y-5 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-[#E8EDEB] dark:before:bg-[#1C2D38]">
+                        <!-- Populated by JS -->
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Timeline -->
-            <div class="bg-white dark:bg-[#001E2B] p-8 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-sm">
-                <div class="flex items-center gap-3 mb-8">
-                    <i data-lucide="activity" class="text-[#00ED64]" width="20" height="20"></i>
-                    <h2 class="text-sm font-black dark:text-white uppercase tracking-widest">Document Event Stream</h2>
+        <!-- Right Column Sidebar -->
+        <div class="space-y-6 hidden" id="sidebarArea">
+
+            <!-- Status Update (Admin/Staff) -->
+            <div id="managementCard" class="hidden bg-[#001E2B] text-white p-7 rounded-2xl border border-[#1C2D38] shadow-xl animate-fade-in">
+                <div class="flex items-center gap-2.5 mb-6">
+                    <div class="p-1.5 bg-[#00ED64]/10 rounded-lg">
+                        <i data-lucide="settings-2" class="text-[#00ED64]" width="16" height="16"></i>
+                    </div>
+                    <h3 class="text-sm font-black uppercase tracking-widest">Update Status</h3>
                 </div>
-                
-                <div id="historyTimeline" class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-[#E8EDEB] dark:before:bg-[#1C2D38]">
+                <form id="updateForm" onsubmit="handleUpdateStatus(event)" class="space-y-4">
+                    <div class="space-y-1.5">
+                        <label class="text-[9px] uppercase font-black text-[#889397] tracking-widest">New Status</label>
+                        <select id="updateStatus" class="w-full px-3 py-2.5 rounded-lg bg-[#023448]/50 border border-[#1C2D38] text-white outline-none focus:border-[#00ED64] transition-all text-xs font-bold">
+                            <option value="Pending">⏳ Pending</option>
+                            <option value="In Progress">🔵 In Progress</option>
+                            <option value="Hearing Scheduled">📅 Hearing Scheduled</option>
+                            <option value="Closed">✅ Closed</option>
+                            <option value="Dismissed">❌ Dismissed</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="text-[9px] uppercase font-black text-[#889397] tracking-widest">Hearing Date</label>
+                        <input type="date" id="updateHearingDate" class="w-full px-3 py-2.5 rounded-lg bg-[#023448]/50 border border-[#1C2D38] text-white outline-none focus:border-[#00ED64] transition-all text-xs font-bold" />
+                    </div>
+                    <button type="submit" id="updateBtn" class="w-full py-3 bg-[#00ED64] text-[#001E2B] rounded-lg font-black text-[10px] uppercase tracking-widest hover:bg-[#00D158] active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="save" width="13" height="13"></i>
+                        <span id="updateBtnText">Save Changes</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- QR Code -->
+            <div class="bg-white dark:bg-[#001E2B] p-7 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-sm">
+                <div class="flex items-center gap-2.5 mb-5">
+                    <i data-lucide="qr-code" class="text-[#889397]" width="16" height="16"></i>
+                    <h3 class="text-sm font-black dark:text-white uppercase tracking-widest">QR Code</h3>
+                </div>
+                <div id="qrContainer" class="flex flex-col items-center justify-center p-5 bg-slate-50 dark:bg-[#023448]/30 rounded-xl border border-dashed border-[#E8EDEB] dark:border-[#1C2D38]">
+                    <div id="qrLoading" class="py-6">
+                        <div class="w-5 h-5 border-2 border-[#00ED64] border-t-transparent rounded-full animate-spin"></div>
+                    </div>
+                    <img id="qrImage" class="hidden w-36 h-36 rounded-lg shadow-sm mb-3 border-4 border-white dark:border-[#023448]" src="" alt="Case QR Code" />
+                    <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest text-center">Scan to open this case</p>
+                </div>
+                <button onclick="window.print()" class="w-full mt-4 py-2.5 px-4 bg-slate-100 dark:bg-[#023448] text-slate-600 dark:text-[#889397] rounded-lg font-black text-[10px] uppercase tracking-widest hover:bg-[#00ED64] hover:text-[#001E2B] transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="printer" width="13" height="13"></i>
+                    Print / Export
+                </button>
+            </div>
+
+            <!-- Documents -->
+            <div id="docsCard" class="bg-white dark:bg-[#001E2B] p-7 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-sm">
+                <div class="flex items-center justify-between gap-2.5 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="paperclip" class="text-[#00ED64]" width="16" height="16"></i>
+                        <h3 class="text-sm font-black dark:text-white uppercase tracking-widest">Documents</h3>
+                        <span id="docCount" class="text-[9px] font-black text-[#889397] bg-[#023448]/30 px-1.5 py-0.5 rounded-full">0</span>
+                    </div>
+                </div>
+
+                <div id="documentsList" class="space-y-2.5 mb-5">
                     <!-- Populated by JS -->
                 </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Right Column -->
-    <div class="space-y-6 hidden" id="sidebarArea">
-        <!-- Management -->
-        <div id="managementCard" class="hidden bg-[#001E2B] text-white p-8 rounded-2xl border border-[#1C2D38] shadow-xl animate-fade-in">
-            <div class="flex items-center gap-3 mb-8">
-                <div class="p-2 bg-[#00ED64]/10 rounded">
-                    <i data-lucide="terminal" class="text-[#00ED64]" width="18" height="18"></i>
+                <form id="uploadDocForm" onsubmit="handleUploadDoc(event)" class="hidden space-y-3 pt-4 border-t border-[#E8EDEB] dark:border-[#1C2D38]">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Attach Document</p>
+                    <input type="text" id="docName" placeholder="Document name" required
+                        class="w-full px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white text-xs font-bold" />
+                    <input type="url" id="docUrl" placeholder="https://… (document link)" required
+                        class="w-full px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white text-xs font-bold" />
+                    <button type="submit" class="w-full py-2.5 bg-[#00ED64] text-[#001E2B] rounded-lg font-black text-[10px] uppercase tracking-widest hover:bg-[#00D158] transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="upload" width="13" height="13"></i>
+                        Attach File
+                    </button>
+                </form>
+            </div>
+
+            <!-- Notes Section -->
+            <div id="notesCard" class="hidden bg-white dark:bg-[#001E2B] p-7 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-sm">
+                <div class="flex items-center gap-2.5 mb-5">
+                    <i data-lucide="sticky-note" class="text-[#00ED64]" width="16" height="16"></i>
+                    <h3 class="text-sm font-black dark:text-white uppercase tracking-widest">Internal Notes</h3>
                 </div>
-                <h3 class="text-sm font-black uppercase tracking-widest">Update State</h3>
-            </div>
-            
-            <form id="updateForm" onsubmit="handleUpdateStatus(event)" class="space-y-6">
-                <div class="space-y-2">
-                    <label class="text-[9px] uppercase font-black text-[#889397] tracking-[0.2em] ml-1">New State</label>
-                    <select id="updateStatus" class="w-full px-4 py-3 rounded-lg bg-[#023448]/50 border border-[#1C2D38] text-white outline-none focus:border-[#00ED64] transition-all text-xs font-bold uppercase tracking-wider">
-                        <option value="Pending">Pending</option>
-                        <option value="In Progress">In Progress</option>
-                        <option value="Hearing Scheduled">Scheduled</option>
-                        <option value="Closed">Closed</option>
-                    </select>
+
+                <div id="notesList" class="space-y-3 mb-5 max-h-60 overflow-y-auto pr-2">
+                    <!-- Populated by JS -->
                 </div>
-                <div class="space-y-2">
-                    <label class="text-[9px] uppercase font-black text-[#889397] tracking-[0.2em] ml-1">Update Date</label>
-                    <input type="date" id="updateHearingDate" class="w-full px-4 py-3 rounded-lg bg-[#023448]/50 border border-[#1C2D38] text-white outline-none focus:border-[#00ED64] transition-all text-xs font-bold" />
-                </div>
-                <button type="submit" id="updateBtn" class="w-full py-3.5 bg-[#00ED64] text-[#001E2B] rounded-lg font-black text-[10px] uppercase tracking-[0.2em] hover:bg-[#00D158] transition-all shadow-lg shadow-[#00ED64]/10">
-                    Commit Update
-                </button>
-            </form>
-        </div>
 
-        <!-- QR -->
-        <div class="bg-white dark:bg-[#001E2B] p-8 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-sm">
-            <div class="flex items-center gap-3 mb-6">
-                <i data-lucide="qr-code" class="text-[#889397]" width="18" height="18"></i>
-                <h3 class="text-sm font-black dark:text-white uppercase tracking-widest">Access Pointer</h3>
+                <form id="addNoteForm" onsubmit="handleAddNote(event)" class="space-y-3 pt-4 border-t border-[#E8EDEB] dark:border-[#1C2D38]">
+                    <textarea id="noteContent" rows="2" placeholder="Add a note..." required
+                        class="w-full px-3 py-2.5 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white text-xs font-bold resize-none"></textarea>
+                    <button type="submit" class="w-full py-2 bg-slate-100 dark:bg-[#023448] text-slate-600 dark:text-white rounded-lg font-black text-[10px] uppercase tracking-widest hover:bg-[#00ED64] hover:text-[#001E2B] transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="plus" width="13" height="13"></i>
+                        Add Note
+                    </button>
+                </form>
             </div>
-            
-            <div id="qrContainer" class="flex flex-col items-center justify-center p-6 bg-slate-50 dark:bg-[#023448]/30 rounded-xl border border-dashed border-[#E8EDEB] dark:border-[#1C2D38]">
-                <div id="qrLoading" class="py-8">
-                    <div class="w-6 h-6 border-2 border-[#00ED64] border-t-transparent rounded-full animate-spin"></div>
-                </div>
-                <img id="qrImage" class="hidden w-40 h-40 rounded-lg shadow-sm mb-4 border-4 border-white" src="" alt="Case QR Code">
-                <p class="text-[9px] uppercase font-black text-slate-400 tracking-widest text-center">Node Address Verification</p>
-            </div>
-            
-            <button onclick="window.print()" class="w-full mt-6 py-3 px-4 bg-slate-100 dark:bg-[#023448] text-slate-600 dark:text-[#889397] rounded-lg font-black text-[10px] uppercase tracking-widest hover:bg-[#00ED64] hover:text-[#001E2B] transition-all flex items-center justify-center gap-2">
-                <i data-lucide="printer" width="14" height="14"></i>
-                Export Document
-            </button>
-        </div>
-
-        <!-- Docs -->
-        <div id="docsCard" class="bg-white dark:bg-[#001E2B] p-8 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-sm">
-            <div class="flex items-center gap-3 mb-6">
-                <i data-lucide="file-text" class="text-[#00ED64]" width="18" height="18"></i>
-                <h3 class="text-sm font-black dark:text-white uppercase tracking-widest">File Attachments</h3>
-            </div>
-
-            <div id="documentsList" class="space-y-3 mb-8">
-                <!-- Populated by JS -->
-            </div>
-
-            <form id="uploadDocForm" onsubmit="handleUploadDoc(event)" class="hidden space-y-4 pt-6 border-t border-[#E8EDEB] dark:border-[#1C2D38]">
-                <input type="text" id="docName" placeholder="Document Name" required class="w-full px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white text-xs font-bold" />
-                <input type="text" id="docUrl" placeholder="External URL" required class="w-full px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white text-xs font-bold" />
-                <button type="submit" class="w-full py-3 bg-[#00ED64] text-[#001E2B] rounded-lg font-black text-[10px] uppercase tracking-widest hover:bg-[#00D158] transition-all flex items-center justify-center gap-2">
-                    <i data-lucide="plus-square" width="14" height="14"></i>
-                    Attach Document
-                </button>
-            </form>
         </div>
     </div>
 </div>
 
-</div>
-
-<!-- Chat Drawer Container -->
-<div id="chatDrawer" class="fixed inset-y-0 right-0 w-full sm:w-[450px] bg-white dark:bg-slate-900 shadow-2xl z-[100] transition-all duration-300 ease-in-out border-l border-slate-100 dark:border-slate-800 flex flex-col">
-
-    <!-- Chat Header -->
-    <div class="px-8 py-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
-        <div class="flex items-center gap-4">
-            <div class="p-3 bg-blue-50 dark:bg-blue-900/20 text-[#1a73e8] dark:text-[#8ab4f8] rounded-2xl">
-                <i data-lucide="message-square" width="24" height="24"></i>
+<!-- Chat Drawer -->
+<div id="chatDrawer" class="fixed inset-y-0 right-0 w-full sm:w-[420px] bg-white dark:bg-slate-900 shadow-2xl z-[100] transition-all duration-300 ease-in-out border-l border-slate-100 dark:border-slate-800 flex flex-col">
+    <div class="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
+        <div class="flex items-center gap-3">
+            <div class="p-2.5 bg-blue-50 dark:bg-blue-900/20 text-[#1a73e8] rounded-xl">
+                <i data-lucide="message-square" width="20" height="20"></i>
             </div>
             <div>
-                <h3 class="text-xl font-black dark:text-white">Legal Chat</h3>
-                <p class="text-[10px] uppercase font-black text-slate-400 tracking-widest">Case ID: <span id="chatCaseNum"></span></p>
+                <h3 class="text-base font-black dark:text-white">Case Chat</h3>
+                <p class="text-[10px] uppercase font-black text-slate-400 tracking-widest">Case: <span id="chatCaseNum"></span></p>
             </div>
         </div>
-        <button onclick="toggleChat()" class="p-4 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-2xl transition-all">
-            <i data-lucide="x" width="24" height="24" class="dark:text-white"></i>
+        <button onclick="toggleChat()" class="p-2.5 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-all">
+            <i data-lucide="x" width="20" height="20" class="dark:text-white"></i>
         </button>
     </div>
-
-    <!-- Messages Area -->
-    <div id="chatMessages" class="flex-grow overflow-y-auto p-8 space-y-6">
-        <div class="flex justify-center py-10">
-            <div class="w-8 h-8 border-4 border-[#1a73e8] border-t-transparent rounded-full animate-spin"></div>
+    <div id="chatMessages" class="flex-grow overflow-y-auto p-6 space-y-4">
+        <div class="flex justify-center py-8">
+            <div class="w-7 h-7 border-3 border-[#1a73e8] border-t-transparent rounded-full animate-spin"></div>
         </div>
     </div>
-
-    <!-- Chat Input -->
-    <div class="p-8 border-t border-slate-100 dark:border-slate-800">
+    <div class="p-5 border-t border-slate-100 dark:border-slate-800">
         <form id="chatForm" onsubmit="handleChatSubmit(event)" class="relative">
-            <input type="text" id="chatInput" placeholder="Type your message..." class="w-full pl-6 pr-16 py-5 bg-slate-100 dark:bg-slate-800 rounded-[2rem] border-none outline-none focus:ring-2 ring-[#1a73e8] dark:text-white font-medium" />
-            <button type="submit" class="absolute right-2 top-2 bottom-2 px-6 bg-[#1a73e8] text-white rounded-[1.5rem] font-bold hover:bg-[#1557b0] transition-all flex items-center justify-center">
-                <i data-lucide="send" width="20" height="20"></i>
+            <input type="text" id="chatInput" placeholder="Type a message…"
+                class="w-full pl-5 pr-14 py-4 bg-slate-100 dark:bg-slate-800 rounded-2xl border-none outline-none focus:ring-2 ring-[#1a73e8] dark:text-white font-medium text-sm" />
+            <button type="submit" class="absolute right-2 top-2 bottom-2 px-4 bg-[#1a73e8] text-white rounded-xl font-bold hover:bg-[#1557b0] transition-all flex items-center">
+                <i data-lucide="send" width="16" height="16"></i>
             </button>
         </form>
     </div>
 </div>
 
 <!-- Floating Chat Button -->
-<button id="chatTrigger" onclick="toggleChat()" class="fixed hidden bottom-10 right-10 p-6 bg-[#1a73e8] text-white rounded-[2.5rem] shadow-2xl shadow-[#1a73e8]/40 hover:scale-110 active:scale-95 transition-all z-40 group">
-    <div class="flex items-center gap-3">
-        <i data-lucide="message-square" width="28" height="28"></i>
-        <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 font-extrabold whitespace-nowrap">Open Case Chat</span>
-    </div>
+<button id="chatTrigger" onclick="toggleChat()" class="fixed hidden bottom-8 right-8 items-center gap-2.5 px-5 py-3.5 bg-[#1a73e8] text-white rounded-2xl shadow-2xl shadow-[#1a73e8]/40 hover:scale-105 active:scale-95 transition-all z-40 font-bold text-sm">
+    <i data-lucide="message-square" width="22" height="22"></i>
+    <span>Case Chat</span>
 </button>
-
 
 <style>
 @keyframes slideInLeft {
-    from { opacity: 0; transform: translateX(-20px); }
-    to { opacity: 1; transform: translateX(0); }
+    from { opacity: 0; transform: translateX(-16px); }
+    to   { opacity: 1; transform: translateX(0); }
 }
-.animate-slide-in-left {
-    animation: slideInLeft 0.5s ease-out forwards;
-}
+.animate-slide-in-left { animation: slideInLeft 0.4s ease-out forwards; }
 
-@keyframes slideInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
-.animate-slide-in-up {
-    animation: slideInUp 0.5s ease-out forwards;
-    opacity: 0; /* Starts invisible before animation */
-}
+.animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
 
-#chatDrawer {
-    transition: right 0.3s ease-in-out;
-    right: -100%;
-}
-@media (min-width: 640px) {
-    #chatDrawer { right: -450px; }
-}
-#chatDrawer.open {
-    right: 0 !important;
-}
+#chatDrawer { right: -100%; }
+@media (min-width: 640px) { #chatDrawer { right: -420px; } }
+#chatDrawer.open { right: 0 !important; }
 </style>
 
 <script>
-    const CASE_ID = "<%= caseId %>";
+const CASE_ID = "<%= caseId %>";
 
-    function toggleChat() {
-        console.log("Toggle Chat Clicked");
-        const drawer = document.getElementById('chatDrawer');
-        if (!drawer) return;
-        
-        drawer.classList.toggle('open');
-        
-        if (drawer.classList.contains('open')) {
-            if (typeof initSocket === 'function') initSocket();
-            if (typeof fetchMessages === 'function') fetchMessages();
-        }
+function copyPageLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+        toastSuccess('Link Copied!', 'Case link copied to clipboard.', 2500);
+    }).catch(() => {
+        toastError('Copy Failed', 'Could not copy link. Please copy the URL manually.');
+    });
+}
+
+function toggleChat() {
+    const drawer = document.getElementById('chatDrawer');
+    if (!drawer) return;
+    drawer.classList.toggle('open');
+    if (drawer.classList.contains('open')) {
+        if (typeof initSocket   === 'function') initSocket();
+        if (typeof fetchMessages === 'function') fetchMessages();
     }
+}
 </script>
 
 <script src="/js/case-details.js"></script>

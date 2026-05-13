@@ -1,30 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Court Tracker</title>
+    <meta name="description" content="E-Court Tracer – Search, track, and manage judicial cases online. Real-time case status, hearing dates, and legal document management.">
+    <title>E-Court Tracer – Legal Case Management</title>
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <!-- Tailwind CSS v4 CDN -->
     <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="/css/style.css">
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+
     <!-- Socket.io -->
     <script src="/socket.io/socket.io.js"></script>
+
+    <!-- Inline theme init – prevents flash -->
+    <script>
+        (function() {
+            const stored = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (stored === 'dark' || (!stored && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
 </head>
 
-<body class="min-h-screen flex flex-col transition-colors duration-300">
-    
+<body class="min-h-screen flex flex-col transition-colors duration-300 dark:bg-[#001E2B] bg-[#F4F6F9]">
+
     <%- include('../partials/navbar') %>
 
-    <main class="container mx-auto px-4 py-8">
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <main class="container mx-auto px-4 py-8 flex-1">
         <%- body %>
     </main>
 
+    <footer class="border-t border-[#E8EDEB] dark:border-[#1C2D38] mt-auto py-6">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-3">
+            <p class="text-[10px] font-bold text-slate-400 dark:text-[#889397] uppercase tracking-widest">
+                © 2025 E-Court Tracer · Legal Data Platform
+            </p>
+            <div class="flex items-center gap-4 text-[10px] font-bold text-slate-400 dark:text-[#889397] uppercase tracking-widest">
+                <a href="/search" class="hover:text-[#00ED64] transition-colors">Search Cases</a>
+                <!-- Guest footer links -->
+                <span id="footer-guest" class="flex items-center gap-4" style="display:none">
+                    <span class="w-px h-3 bg-current opacity-30"></span>
+                    <a href="/login" class="hover:text-[#00ED64] transition-colors">Login</a>
+                    <span class="w-px h-3 bg-current opacity-30"></span>
+                    <a href="/register" class="hover:text-[#00ED64] transition-colors">Register</a>
+                </span>
+                <!-- Logged-in footer links -->
+                <span id="footer-auth" class="flex items-center gap-4" style="display:none">
+                    <span class="w-px h-3 bg-current opacity-30"></span>
+                    <a href="/dashboard" class="hover:text-[#00ED64] transition-colors">Dashboard</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Scripts -->
     <script src="/js/auth.js"></script>
+    <script src="/js/toast.js"></script>
     <script>
-        // Initialize lucide icons
-        lucide.createIcons();
+        // Initialize lucide icons after DOM ready
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
     </script>
 </body>
 </html>

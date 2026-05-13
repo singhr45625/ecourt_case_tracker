@@ -1,13 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
 
 :root {
-  /* MongoDB Brand Palette */
-  --primary: #00ED64; /* Brand Green */
+  --primary: #00ED64;
   --primary-dark: #00A35C;
-  --bg-dark: #001E2B; /* Deep Slate */
+  --primary-hover: #00D158;
+  --bg-dark: #001E2B;
   --bg-secondary: #023448;
-  --bg-light: #F9FBFA;
-  
+  --bg-light: #F4F6F9;
   --foreground: #001E2B;
   --card: #FFFFFF;
   --card-foreground: #001E2B;
@@ -15,6 +14,7 @@
   --muted: #F1F3F4;
   --muted-foreground: #5C6C75;
   --border: #E8EDEB;
+  --shadow-color: rgba(0, 237, 100, 0.08);
 }
 
 .dark {
@@ -27,6 +27,15 @@
   --muted-foreground: #889397;
   --border: #1C2D38;
   --primary: #00ED64;
+  --bg-light: #001E2B;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -35,18 +44,305 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .dark body {
   background-color: var(--bg-dark);
 }
 
-/* MongoDB Style Button */
-.btn-mongo {
-    @apply bg-[#00ED64] text-[#001E2B] font-bold px-6 py-2.5 rounded-lg hover:bg-[#00D158] transition-all shadow-[0_2px_4px_rgba(0,0,0,0.1)];
+/* ============================
+   TOAST NOTIFICATION SYSTEM
+   ============================ */
+#toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
 }
 
-.card-mongo {
-    @apply bg-white dark:bg-[#001E2B] border border-[#E8EDEB] dark:border-[#1C2D38] rounded-xl shadow-sm;
+.toast {
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.875rem;
+  border: 1px solid transparent;
+  background: #fff;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  min-width: 280px;
+  max-width: 400px;
+  animation: toastIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform-origin: bottom right;
 }
 
+.dark .toast {
+  background: #023448;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.toast.toast-exit {
+  animation: toastOut 0.25s ease-in forwards;
+}
+
+.toast-success { border-color: #00ED64; }
+.toast-error   { border-color: #ef4444; }
+.toast-warning { border-color: #f59e0b; }
+.toast-info    { border-color: #3b82f6; }
+
+.toast-icon { flex-shrink: 0; width: 18px; height: 18px; }
+.toast-success .toast-icon { color: #00ED64; }
+.toast-error   .toast-icon { color: #ef4444; }
+.toast-warning .toast-icon { color: #f59e0b; }
+.toast-info    .toast-icon { color: #3b82f6; }
+
+.toast-body { flex: 1; }
+.toast-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--foreground);
+}
+.dark .toast-title { color: #f9fafb; }
+.toast-msg {
+  font-size: 0.8125rem;
+  color: #5c6c75;
+  margin-top: 2px;
+  font-weight: 500;
+}
+.dark .toast-msg { color: #889397; }
+
+.toast-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  padding: 2px;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+.toast-close:hover { color: #374151; }
+.dark .toast-close:hover { color: #e5e7eb; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(8px) scale(0.95); }
+}
+
+/* ============================
+   MOBILE NAV MENU
+   ============================ */
+#mobile-menu {
+  display: none;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: #001E2B;
+  border-top: 1px solid #1C2D38;
+  animation: slideDown 0.2s ease-out;
+}
+#mobile-menu.open { display: flex; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================
+   STATUS FILTER PILLS
+   ============================ */
+.status-pill {
+  padding: 0.375rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+.status-pill.active-all       { background: #00ED64; color: #001E2B; border-color: #00ED64; }
+.status-pill.active-pending   { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.status-pill.active-progress  { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.status-pill.active-closed    { background: #C1EAD1; color: #00684A; border-color: #00ED64; }
+.status-pill.inactive         {
+  background: transparent;
+  color: #5c6c75;
+  border-color: #E8EDEB;
+}
+.dark .status-pill.inactive   { color: #889397; border-color: #1C2D38; }
+.status-pill.inactive:hover   { border-color: #00ED64; color: #00ED64; }
+
+/* ============================
+   COUNTDOWN BADGE
+   ============================ */
+.countdown-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+.countdown-urgent  { background: #fef2f2; color: #dc2626; }
+.countdown-soon    { background: #fffbeb; color: #d97706; }
+.countdown-normal  { background: #f0fdf4; color: #16a34a; }
+.countdown-past    { background: #f3f4f6; color: #6b7280; }
+.dark .countdown-urgent { background: rgba(220,38,38,0.15); color: #f87171; }
+.dark .countdown-soon   { background: rgba(217,119,6,0.15);  color: #fbbf24; }
+.dark .countdown-normal { background: rgba(22,163,74,0.15);  color: #4ade80; }
+.dark .countdown-past   { background: rgba(107,114,128,0.15); color: #9ca3af; }
+
+/* ============================
+   LOADING SKELETON
+   ============================ */
+.skeleton {
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0.5rem;
+}
+.dark .skeleton {
+  background: linear-gradient(90deg, #1C2D38 25%, #023448 50%, #1C2D38 75%);
+  background-size: 200% 100%;
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================
+   SCROLLBAR STYLING
+   ============================ */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C5D0D4; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00ED64; }
+.dark ::-webkit-scrollbar-thumb { background: #1C2D38; }
+
+/* ============================
+   UTILITY ANIMATIONS
+   ============================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.45s ease-out forwards; }
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.animate-scale-in { animation: scaleIn 0.3s ease-out forwards; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-slide-up { animation: slideUp 0.3s ease-out forwards; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+.animate-shake { animation: shake 0.4s ease-out; }
+
+/* ============================
+   PAGINATION
+   ============================ */
+.page-btn {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid #E8EDEB;
+  background: #fff;
+  color: #5c6c75;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.dark .page-btn { background: #001E2B; border-color: #1C2D38; color: #889397; }
+.page-btn:hover { border-color: #00ED64; color: #00ED64; }
+.page-btn.active { background: #00ED64; border-color: #00ED64; color: #001E2B; }
+.page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ============================
+   THEME TOGGLE
+   ============================ */
+#theme-toggle {
+  position: relative;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid #1C2D38;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #889397;
+}
+#theme-toggle:hover { background: #023448; color: #00ED64; border-color: #00ED64; }
+
+/* ============================
+   MISC UI IMPROVEMENTS
+   ============================ */
+.btn-primary {
+  background: #00ED64;
+  color: #001E2B;
+  font-weight: 800;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-primary:hover  { background: #00D158; }
+.btn-primary:active { transform: scale(0.98); }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
+}
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(0.8);
+}
+
+/* Copy link button feedback */
+.copy-success { animation: shake 0.3s; }
+
+/* ============================
+   PRINT STYLES
+   ============================ */
+@media print {
+  nav, #chatTrigger, #chatDrawer, #managementCard, button { display: none !important; }
+  body { background: white !important; color: black !important; }
+  .dark { --foreground: #000; }
+}

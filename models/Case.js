@@ -71,6 +71,13 @@ const caseSchema = mongoose.Schema({
             }
         }
     ],
+    notes: [
+        {
+            content: { type: String, required: true },
+            createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+            createdAt: { type: Date, default: Date.now }
+        }
+    ],
     createdBy: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',

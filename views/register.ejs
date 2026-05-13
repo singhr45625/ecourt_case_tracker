@@ -1,168 +1,261 @@
-<div class="flex justify-center items-center py-10">
+<div class="flex justify-center items-center py-12">
     <div class="w-full max-w-lg animate-scale-in">
-    <div class="bg-white dark:bg-[#001E2B] p-10 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-2xl shadow-[#00ED64]/5">
-        <div class="flex flex-col items-center mb-8 text-center">
-            <div class="p-3 bg-[#00ED64]/10 rounded-xl mb-4">
-                <i data-lucide="user-plus" class="text-[#00ED64]" width="32" height="32"></i>
-            </div>
-            <h2 class="text-3xl font-black dark:text-white mb-1 tracking-tight">Provision Identity</h2>
-            <p class="text-slate-500 dark:text-[#889397] font-bold text-[10px] uppercase tracking-widest">Register New Network Node</p>
-        </div>
+        <div class="bg-white dark:bg-[#001E2B] p-10 rounded-2xl border border-[#E8EDEB] dark:border-[#1C2D38] shadow-2xl shadow-black/5">
 
-        <div id="error-container" class="hidden mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/30 rounded-lg flex items-center gap-3 text-red-600 dark:text-red-400 text-xs font-bold uppercase tracking-wider animate-shake">
-            <i data-lucide="alert-circle" width="16" height="16"></i>
-            <span id="error-text"></span>
-        </div>
+            <!-- Header -->
+            <div class="flex flex-col items-center mb-8 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-[#00ED64]/10 border border-[#00ED64]/20 flex items-center justify-center mb-4">
+                    <i data-lucide="user-plus" class="text-[#00ED64]" width="26" height="26"></i>
+                </div>
+                <h1 class="text-2xl font-black dark:text-white mb-1 tracking-tight">Create Your Account</h1>
+                <p class="text-slate-500 dark:text-[#889397] font-medium text-sm">Join E-Court Tracer to track your legal cases</p>
+            </div>
 
-        <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="space-y-5">
-        <div class="space-y-2">
-            <label class="text-[10px] font-black uppercase text-slate-500 dark:text-[#889397] tracking-widest ml-1">Full Name</label>
-            <div class="relative">
-            <div class="absolute inset-y-0 left-4 flex items-center text-slate-400">
-                <i data-lucide="user" width="16" height="16"></i>
+            <!-- Error Banner -->
+            <div id="error-container" class="hidden mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/30 rounded-xl flex items-center gap-3 text-red-600 dark:text-red-400 text-xs font-bold animate-shake">
+                <i data-lucide="alert-circle" width="16" height="16" class="flex-shrink-0"></i>
+                <span id="error-text"></span>
             </div>
-            <input
-                type="text"
-                id="name"
-                required
-                class="w-full pl-12 pr-4 py-3 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white font-medium text-sm"
-                placeholder="Node Administrator"
-            />
+
+            <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="space-y-5" novalidate>
+
+                <!-- Name -->
+                <div class="space-y-1.5">
+                    <label for="name" class="text-xs font-bold text-slate-600 dark:text-[#889397] block">Full Name</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-4 flex items-center text-slate-400 pointer-events-none">
+                            <i data-lucide="user" width="16" height="16"></i>
+                        </div>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            required
+                            autocomplete="name"
+                            class="w-full pl-11 pr-4 py-3 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white font-medium text-sm"
+                            placeholder="Your full name"
+                        />
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="space-y-1.5">
+                    <label for="email" class="text-xs font-bold text-slate-600 dark:text-[#889397] block">Email Address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-4 flex items-center text-slate-400 pointer-events-none">
+                            <i data-lucide="mail" width="16" height="16"></i>
+                        </div>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            autocomplete="email"
+                            class="w-full pl-11 pr-4 py-3 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white font-medium text-sm"
+                            placeholder="you@example.com"
+                        />
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="space-y-1.5">
+                    <label for="password" class="text-xs font-bold text-slate-600 dark:text-[#889397] block">Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-4 flex items-center text-slate-400 pointer-events-none">
+                            <i data-lucide="lock" width="16" height="16"></i>
+                        </div>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            autocomplete="new-password"
+                            minlength="6"
+                            class="w-full pl-11 pr-12 py-3 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white font-medium text-sm"
+                            placeholder="Minimum 6 characters"
+                        />
+                        <button type="button" id="togglePassword"
+                            class="absolute inset-y-0 right-4 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors"
+                            aria-label="Toggle password visibility" tabindex="-1">
+                            <i data-lucide="eye" id="eye-icon" width="16" height="16"></i>
+                        </button>
+                    </div>
+                    <!-- Password strength bar -->
+                    <div class="mt-1.5 flex gap-1" id="strength-bars">
+                        <div class="h-1 flex-1 rounded-full bg-[#E8EDEB] dark:bg-[#1C2D38] transition-colors" id="bar-1"></div>
+                        <div class="h-1 flex-1 rounded-full bg-[#E8EDEB] dark:bg-[#1C2D38] transition-colors" id="bar-2"></div>
+                        <div class="h-1 flex-1 rounded-full bg-[#E8EDEB] dark:bg-[#1C2D38] transition-colors" id="bar-3"></div>
+                        <div class="h-1 flex-1 rounded-full bg-[#E8EDEB] dark:bg-[#1C2D38] transition-colors" id="bar-4"></div>
+                    </div>
+                    <p id="strength-label" class="text-[10px] font-bold text-slate-400 dark:text-[#889397] uppercase tracking-wider hidden"></p>
+                </div>
+
+                <!-- Role -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-600 dark:text-[#889397] block">Account Type</label>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                        <button type="button" onclick="setRole('public')" id="roleBtn-public"
+                            class="role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#00ED64] bg-[#00ED64] text-[#001E2B]">
+                            🌐 Public
+                        </button>
+                        <button type="button" onclick="setRole('court_staff')" id="roleBtn-court_staff"
+                            class="role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#E8EDEB] dark:border-[#1C2D38] bg-slate-50 dark:bg-[#023448]/30 text-slate-500 dark:text-[#889397] hover:border-[#00ED64]">
+                            🏛️ Staff
+                        </button>
+                        <button type="button" onclick="setRole('lawyer')" id="roleBtn-lawyer"
+                            class="role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#E8EDEB] dark:border-[#1C2D38] bg-slate-50 dark:bg-[#023448]/30 text-slate-500 dark:text-[#889397] hover:border-[#00ED64]">
+                            ⚖️ Lawyer
+                        </button>
+                        <button type="button" onclick="setRole('admin')" id="roleBtn-admin"
+                            class="role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#E8EDEB] dark:border-[#1C2D38] bg-slate-50 dark:bg-[#023448]/30 text-slate-500 dark:text-[#889397] hover:border-[#00ED64]">
+                            🛡️ Admin
+                        </button>
+                    </div>
+                    <input type="hidden" id="role" value="public" />
+                    <p id="role-hint" class="text-[10px] text-slate-400 dark:text-[#889397]">Public accounts can search and view cases. Staff and Admin can manage cases.</p>
+                </div>
+
+                <!-- Submit -->
+                <button
+                    type="submit"
+                    id="submitBtn"
+                    class="w-full py-3.5 mt-2 bg-[#00ED64] text-[#001E2B] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#00D158] active:scale-[0.98] transition-all shadow-lg shadow-[#00ED64]/20 flex items-center justify-center gap-2"
+                >
+                    <span id="btnText">Create Account</span>
+                    <i data-lucide="arrow-right" width="16" height="16" id="btnIcon"></i>
+                    <div id="btnSpinner" class="hidden w-4 h-4 border-2 border-[#001E2B] border-t-transparent rounded-full animate-spin"></div>
+                </button>
+            </form>
+
+            <div class="mt-6 pt-6 border-t border-[#E8EDEB] dark:border-[#1C2D38] text-center">
+                <p class="text-sm text-slate-500 dark:text-[#889397]">
+                    Already have an account?
+                    <a href="/login" class="text-[#00ED64] hover:underline font-bold ml-1">Sign in here</a>
+                </p>
             </div>
         </div>
-
-        <div class="space-y-2">
-            <label class="text-[10px] font-black uppercase text-slate-500 dark:text-[#889397] tracking-widest ml-1">Email Endpoint</label>
-            <div class="relative">
-            <div class="absolute inset-y-0 left-4 flex items-center text-slate-400">
-                <i data-lucide="mail" width="16" height="16"></i>
-            </div>
-            <input
-                type="email"
-                id="email"
-                required
-                class="w-full pl-12 pr-4 py-3 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white font-medium text-sm"
-                placeholder="admin@ecourt.io"
-            />
-            </div>
-        </div>
-
-        <div class="space-y-2">
-            <label class="text-[10px] font-black uppercase text-slate-500 dark:text-[#889397] tracking-widest ml-1">Access Key</label>
-            <div class="relative">
-            <div class="absolute inset-y-0 left-4 flex items-center text-slate-400">
-                <i data-lucide="lock" width="16" height="16"></i>
-            </div>
-            <input
-                type="password"
-                id="password"
-                required
-                class="w-full pl-12 pr-4 py-3 rounded-lg bg-slate-50 dark:bg-[#023448]/30 border border-[#E8EDEB] dark:border-[#1C2D38] focus:border-[#00ED64] outline-none transition-all dark:text-white font-medium text-sm"
-                placeholder="••••••••"
-            />
-            </div>
-        </div>
-
-        <div class="space-y-2">
-            <label class="text-[10px] font-black uppercase text-slate-500 dark:text-[#889397] tracking-widest ml-1">System Role</label>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                <button type="button" onclick="setRole('public')" id="roleBtn-public" class="role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#00ED64] bg-[#00ED64] text-[#001E2B] shadow-lg shadow-[#00ED64]/10">Public</button>
-                <button type="button" onclick="setRole('court_staff')" id="roleBtn-court_staff" class="role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#E8EDEB] dark:border-[#1C2D38] bg-slate-50 dark:bg-[#023448]/30 text-slate-500 hover:border-[#00ED64]">Staff</button>
-                <button type="button" onclick="setRole('lawyer')" id="roleBtn-lawyer" class="role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#E8EDEB] dark:border-[#1C2D38] bg-slate-50 dark:bg-[#023448]/30 text-slate-500 hover:border-[#00ED64]">Lawyer</button>
-                <button type="button" onclick="setRole('admin')" id="roleBtn-admin" class="role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#E8EDEB] dark:border-[#1C2D38] bg-slate-50 dark:bg-[#023448]/30 text-slate-500 hover:border-[#00ED64]">Admin</button>
-            </div>
-            <input type="hidden" id="role" value="public" />
-        </div>
-
-        <button
-            type="submit"
-            id="submitBtn"
-            class="w-full py-4 mt-4 bg-[#00ED64] text-[#001E2B] rounded-lg font-black text-xs uppercase tracking-widest hover:bg-[#00D158] transition-all shadow-lg shadow-[#00ED64]/10 flex items-center justify-center gap-2"
-        >
-            <span id="btnText">Provision Identity</span>
-            <i data-lucide="arrow-right" width="16" height="16" id="btnIcon"></i>
-            <div id="btnSpinner" class="hidden w-5 h-5 border-2 border-[#001E2B] border-t-transparent rounded-full animate-spin"></div>
-        </button>
-        </form>
-
-        <div class="mt-8 flex flex-col items-center gap-4">
-            <p class="text-xs font-bold text-slate-500 dark:text-[#889397] uppercase tracking-widest">
-                Already Registered? 
-                <a href="/login" class="text-[#00ED64] hover:underline font-black ml-1">Connect Node</a>
-            </p>
-            <div class="w-12 h-0.5 bg-[#E8EDEB] dark:bg-[#1C2D38] rounded-full"></div>
-            <p class="text-[9px] text-slate-400 font-medium uppercase tracking-[0.2em]">Legal Data Cloud Platform</p>
-        </div>
-    </div>
     </div>
 </div>
 
 <script>
+// Password visibility
+document.getElementById('togglePassword').addEventListener('click', function() {
+    const pwd  = document.getElementById('password');
+    const icon = document.getElementById('eye-icon');
+    const show = pwd.type === 'password';
+    pwd.type = show ? 'text' : 'password';
+    icon.setAttribute('data-lucide', show ? 'eye-off' : 'eye');
+    lucide.createIcons();
+});
+
+// Password strength
+document.getElementById('password').addEventListener('input', function() {
+    const val = this.value;
+    const bars  = [document.getElementById('bar-1'), document.getElementById('bar-2'), document.getElementById('bar-3'), document.getElementById('bar-4')];
+    const label = document.getElementById('strength-label');
+    
+    let score = 0;
+    if (val.length >= 6) score++;
+    if (val.length >= 10) score++;
+    if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+    if (/[0-9]/.test(val) || /[^a-zA-Z0-9]/.test(val)) score++;
+
+    const colors = ['bg-red-400', 'bg-orange-400', 'bg-yellow-400', 'bg-[#00ED64]'];
+    const labels = ['Weak', 'Fair', 'Good', 'Strong'];
+
+    bars.forEach((b, i) => {
+        b.className = `h-1 flex-1 rounded-full transition-colors ${i < score ? colors[score - 1] : 'bg-[#E8EDEB] dark:bg-[#1C2D38]'}`;
+    });
+
+    if (val.length > 0) {
+        label.classList.remove('hidden');
+        label.textContent = `Password strength: ${labels[score - 1] || 'Too short'}`;
+        label.className = `text-[10px] font-bold uppercase tracking-wider ${score <= 1 ? 'text-red-400' : score === 2 ? 'text-orange-400' : score === 3 ? 'text-yellow-500' : 'text-[#00ED64]'}`;
+    } else {
+        label.classList.add('hidden');
+    }
+});
+
+// Role selector
+const roleHints = {
+    public:      'Can search, view case details, and track hearing dates.',
+    court_staff: 'Can update case status, manage hearings, and upload documents.',
+    lawyer:      'Can view assigned cases and communicate via case chat.',
+    admin:       'Full access: create, update, and delete any case.',
+};
+
 function setRole(role) {
     document.getElementById('role').value = role;
     const roles = ['public', 'court_staff', 'lawyer', 'admin'];
-    
     roles.forEach(r => {
         const btn = document.getElementById(`roleBtn-${r}`);
-        if(r === role) {
-            btn.className = "role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#00ED64] bg-[#00ED64] text-[#001E2B] shadow-lg shadow-[#00ED64]/10";
+        if (r === role) {
+            btn.className = 'role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#00ED64] bg-[#00ED64] text-[#001E2B]';
         } else {
-            btn.className = "role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#E8EDEB] dark:border-[#1C2D38] bg-slate-50 dark:bg-[#023448]/30 text-slate-500 hover:border-[#00ED64]";
+            btn.className = 'role-btn py-2.5 rounded-lg font-black text-[10px] uppercase tracking-wider transition-all border border-[#E8EDEB] dark:border-[#1C2D38] bg-slate-50 dark:bg-[#023448]/30 text-slate-500 dark:text-[#889397] hover:border-[#00ED64]';
         }
     });
+    document.getElementById('role-hint').textContent = roleHints[role] || '';
 }
 
 async function handleRegisterSubmit(e) {
     e.preventDefault();
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
+    const name     = document.getElementById('name').value.trim();
+    const email    = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
-    const role = document.getElementById('role').value;
-    
-    // UI Loading state
-    const btnText = document.getElementById('btnText');
-    const btnIcon = document.getElementById('btnIcon');
-    const btnSpinner = document.getElementById('btnSpinner');
-    const submitBtn = document.getElementById('submitBtn');
-    const errorContainer = document.getElementById('error-container');
-    const errorText = document.getElementById('error-text');
-    
+    const role     = document.getElementById('role').value;
+
+    const errContainer = document.getElementById('error-container');
+    const errText      = document.getElementById('error-text');
+    const submitBtn    = document.getElementById('submitBtn');
+    const btnText      = document.getElementById('btnText');
+    const btnIcon      = document.getElementById('btnIcon');
+    const btnSpinner   = document.getElementById('btnSpinner');
+
+    // Validate
+    if (!name || !email || !password) {
+        errText.textContent = 'Please fill in all fields.';
+        errContainer.classList.remove('hidden');
+        return;
+    }
+    if (password.length < 6) {
+        errText.textContent = 'Password must be at least 6 characters.';
+        errContainer.classList.remove('hidden');
+        return;
+    }
+
     submitBtn.disabled = true;
-    btnText.classList.add('hidden');
+    btnText.textContent = 'Creating Account…';
     btnIcon.classList.add('hidden');
     btnSpinner.classList.remove('hidden');
-    errorContainer.classList.add('hidden');
+    errContainer.classList.add('hidden');
 
     try {
-        const res = await fetch('/api/users/register', {
+        const res  = await fetch('/api/users/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, password, role })
         });
         const data = await res.json();
-        
+
         if (res.ok) {
             localStorage.setItem('token', data.token);
-            localStorage.setItem('user', JSON.stringify({
-                id: data._id,
-                name: data.name,
-                email: data.email,
-                role: data.role
-            }));
+            localStorage.setItem('user', JSON.stringify({ id: data._id, name: data.name, email: data.email, role: data.role }));
             window.location.href = '/';
         } else {
-            errorText.textContent = data.message || 'Registration failed';
-            errorContainer.classList.remove('hidden');
+            errText.textContent = data.message || 'Registration failed. Please try again.';
+            errContainer.classList.remove('hidden');
+            errContainer.classList.add('animate-shake');
+            setTimeout(() => errContainer.classList.remove('animate-shake'), 400);
         }
-    } catch (err) {
-        errorText.textContent = 'Network error occurred';
-        errorContainer.classList.remove('hidden');
+    } catch {
+        errText.textContent = 'Network error. Please check your connection and try again.';
+        errContainer.classList.remove('hidden');
+    } finally {
+        submitBtn.disabled = false;
+        btnText.textContent = 'Create Account';
+        btnIcon.classList.remove('hidden');
+        btnSpinner.classList.add('hidden');
     }
-
-    // Reset UI
-    submitBtn.disabled = false;
-    btnText.classList.remove('hidden');
-    btnIcon.classList.remove('hidden');
-    btnSpinner.classList.add('hidden');
 }
 </script>

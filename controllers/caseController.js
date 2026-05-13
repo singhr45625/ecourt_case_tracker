@@ -46,7 +46,9 @@ const getCaseById = async (req, res) => {
     const caseItem = await Case.findById(req.params.id)
         .populate('createdBy', 'name email')
         .populate('lawyer', 'name email')
-        .populate('client', 'name email');
+        .populate('client', 'name email')
+        .populate('notes.createdBy', 'name email')
+        .populate('history.updatedBy', 'name email');
 
     if (caseItem) {
         res.json(caseItem);
@@ -99,6 +101,37 @@ const uploadDocument = async (req, res) => {
     } else {
         res.status(404).json({ message: 'Case not found' });
     }
+};
+
+// @desc    Add internal note to a case
+// @route   POST /api/cases/:id/notes
+// @access  Private/Admin/CourtStaff
+const addNote = async (req, res) => {
+    const { content } = req.body;
+    if (!content || !content.trim()) {
+        return res.status(400).json({ message: 'Note content is required' });
+    }
+
+    const caseItem = await Case.findById(req.params.id);
+    if (!caseItem) return res.status(404).json({ message: 'Case not found' });
+
+    caseItem.notes.push({ content: content.trim(), createdBy: req.user._id });
+    const updatedCase = await caseItem.save();
+    const populated = await Case.findById(updatedCase._id)
+        .populate('notes.createdBy', 'name email');
+    res.json(populated);
+};
+
+// @desc    Delete a note from a case
+// @route   DELETE /api/cases/:id/notes/:noteId
+// @access  Private/Admin
+const deleteNote = async (req, res) => {
+    const caseItem = await Case.findById(req.params.id);
+    if (!caseItem) return res.status(404).json({ message: 'Case not found' });
+
+    caseItem.notes = caseItem.notes.filter(n => n._id.toString() !== req.params.noteId);
+    await caseItem.save();
+    res.json({ message: 'Note deleted' });
 };
 
 // @desc    Delete case
@@ -162,9 +195,13 @@ const getCaseQRCode = async (req, res) => {
             return res.status(404).json({ message: 'Case not found' });
         }
 
-        const protocol = req.protocol;
-        const host = req.get('host');
-        const caseUrl = `${protocol}://${host}/case/${caseItem._id}`;
+        // Use APP_URL env variable so the QR always points to the public
+        // deployment (e.g. Render), not localhost — allowing anyone to scan it.
+        const baseUrl = process.env.APP_URL
+            ? process.env.APP_URL.replace(/\/$/, '')          // trim trailing slash
+            : `${req.protocol}://${req.get('host')}`;         // fallback for dev
+
+        const caseUrl = `${baseUrl}/case/${caseItem._id}`;
 
         const qrImage = await QRCode.toDataURL(caseUrl);
         res.json({ qrCode: qrImage, url: caseUrl });
@@ -182,6 +219,8 @@ module.exports = {
     deleteCase, 
     searchCases,
     searchByCaseNumber,
-    getCaseQRCode
+    getCaseQRCode,
+    addNote,
+    deleteNote
 };
 

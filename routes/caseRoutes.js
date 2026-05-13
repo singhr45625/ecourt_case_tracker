@@ -9,7 +9,9 @@ const {
     deleteCase, 
     searchCases,
     searchByCaseNumber,
-    getCaseQRCode
+    getCaseQRCode,
+    addNote,
+    deleteNote
 } = require('../controllers/caseController');
 const { protect, admin, courtStaff } = require('../middleware/authMiddleware');
 
@@ -29,5 +31,8 @@ router.get('/:id/qr', getCaseQRCode);
 router.put('/update-status/:id', protect, courtStaff, updateCaseStatus);
 router.post('/:id/documents', protect, courtStaff, uploadDocument);
 
+// Notes routes
+router.post('/:id/notes', protect, courtStaff, addNote);
+router.delete('/:id/notes/:noteId', protect, admin, deleteNote);
 
 module.exports = router;
